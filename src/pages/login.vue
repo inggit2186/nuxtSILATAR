@@ -1,36 +1,53 @@
 <template>
   <div class="animate-fade-in">
-    <h2 class="text-2xl font-bold text-center mb-2">Masuk ke Akun</h2>
-    <p class="text-gray-500 text-center mb-6">Silakan masuk dengan akun Anda</p>
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-heading font-bold text-slate-900">Selamat Datang</h2>
+      <p class="text-gray-500 mt-1">Silakan masukkan Email/NIP dan Password Anda</p>
+    </div>
 
-    <form @submit.prevent="handleLogin" class="space-y-4">
+    <form @submit.prevent="handleLogin" class="space-y-5">
       <!-- NIP/Email -->
-      <UiInput
-        v-model="form.nip"
-        label="NIP / Email"
-        placeholder="Masukkan NIP atau email"
-        prefix-icon="heroicons:user"
-        :error="errors.nip"
-        required
-      />
+      <div>
+        <label class="form-label">Email / NIP</label>
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <Icon name="heroicons:mail" class="w-5 h-5" />
+          </span>
+          <input
+            v-model="form.nip"
+            type="text"
+            class="form-control pl-12"
+            placeholder="Email / NIP"
+            :class="errors.nip ? 'input-error' : ''"
+          />
+        </div>
+        <p v-if="errors.nip" class="text-sm text-danger-500 mt-1">{{ errors.nip }}</p>
+      </div>
 
       <!-- Password -->
-      <div class="relative">
-        <UiInput
-          v-model="form.password"
-          label="Password"
-          :type="showPassword ? 'text' : 'password'"
-          placeholder="Masukkan password"
-          :error="errors.password"
-          required
-        />
-        <button
-          type="button"
-          @click="showPassword = !showPassword"
-          class="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
-        >
-          <Icon :name="showPassword ? 'heroicons:eye-slash' : 'heroicons:eye'" class="w-5 h-5" />
-        </button>
+      <div>
+        <label class="form-label">Password</label>
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <Icon name="heroicons:lock-closed" class="w-5 h-5" />
+          </span>
+          <input
+            v-model="form.password"
+            :type="showPassword ? 'text' : 'password'"
+            class="form-control pl-12 pr-12"
+            placeholder="Password"
+            :class="errors.password ? 'input-error' : ''"
+          />
+          <button
+            type="button"
+            @click="showPassword = !showPassword"
+            class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+          >
+            <Icon :name="showPassword ? 'heroicons:eye-slash' : 'heroicons:eye'" class="w-5 h-5" />
+          </button>
+        </div>
+        <p v-if="errors.password" class="text-sm text-danger-500 mt-1">{{ errors.password }}</p>
       </div>
 
       <!-- Remember & Forgot -->
@@ -43,44 +60,46 @@
           />
           <span class="text-sm text-gray-600">Ingat saya</span>
         </label>
-        <NuxtLink to="/forgot-password" class="text-sm text-primary-600 hover:text-primary-700">
-          Lupa password?
+        <NuxtLink to="/forgot-password" class="text-sm text-primary-600 hover:text-primary-700 font-medium">
+          Lupa Password?
         </NuxtLink>
       </div>
 
       <!-- Error message -->
       <div v-if="serverError" class="alert alert-danger">
+        <Icon name="heroicons:exclamation-circle" class="w-5 h-5 inline mr-2" />
         {{ serverError }}
       </div>
 
       <!-- Submit -->
-      <UiButton
+      <button
         type="submit"
-        block
-        :loading="loading"
-        icon="heroicons:arrow-right-start-on-rectangle"
+        class="btn btn-primary w-full py-3 text-base"
+        :disabled="loading"
       >
-        Masuk
-      </UiButton>
+        <span v-if="loading" class="flex items-center justify-center gap-2">
+          <svg class="animate-spin w-5 h-5" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+          </svg>
+          Assalamualaikum...
+        </span>
+        <span v-else class="flex items-center justify-center gap-2">
+          <Icon name="heroicons:arrow-right-start-on-rectangle" class="w-5 h-5" />
+          Masuk
+        </span>
+      </button>
     </form>
 
-    <!-- Divider -->
-    <div class="relative my-6">
-      <div class="absolute inset-0 flex items-center">
-        <div class="w-full border-t border-gray-200" />
-      </div>
-      <div class="relative flex justify-center text-sm">
-        <span class="px-4 bg-white text-gray-500">atau</span>
-      </div>
-    </div>
-
     <!-- Register link -->
-    <p class="text-center text-gray-600 text-sm">
-      Belum punya akun?
-      <NuxtLink to="/register" class="text-primary-600 hover:text-primary-700 font-medium">
-        Daftar di sini
-      </NuxtLink>
-    </p>
+    <div class="mt-6 text-center">
+      <p class="text-gray-600">
+        Belum punya akun?
+        <NuxtLink to="/register" class="text-primary-600 hover:text-primary-700 font-semibold">
+          REGISTRASI
+        </NuxtLink>
+      </p>
+    </div>
   </div>
 </template>
 
@@ -90,7 +109,8 @@ definePageMeta({
   middleware: 'guest',
 })
 
-const { login } = useAuth()
+const router = useRouter()
+const route = useRoute()
 const toast = useToast()
 
 const form = ref({
@@ -133,18 +153,34 @@ const handleLogin = async () => {
   loading.value = true
 
   try {
-    const result = await login({
+    const api = useApi()
+    const response = await api.post('/login', {
+      source: 'NuxtJS',
       email: form.value.nip,
       password: form.value.password,
+      device_id: 'silatarV2nuxt2024',
     })
 
-    if (result.success) {
-      toast.success('Berhasil masuk', `Selamat datang, ${result.data?.name}!`)
+    if (response.success) {
+      const authStore = useAuthStore()
+      authStore.setUser(response.data)
+      authStore.setToken(response.data.token)
+
+      if (form.value.remember) {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('remember', 'true')
+        }
+      }
+
+      toast.success('Berhasil Masuk', `Selamat datang, ${response.data.name}!`)
+
+      const redirect = route.query.redirect as string
+      router.push(redirect || '/dashboard')
     } else {
-      serverError.value = result.message || 'Login gagal. Silakan coba lagi.'
+      serverError.value = response.message || 'Login gagal. Silakan coba lagi.'
     }
-  } catch (error) {
-    serverError.value = 'Terjadi kesalahan. Silakan coba lagi.'
+  } catch (error: any) {
+    serverError.value = error?.response?.data?.message || 'Terjadi kesalahan. Silakan coba lagi.'
   } finally {
     loading.value = false
   }

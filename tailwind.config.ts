@@ -2,11 +2,11 @@ import type { Config } from 'tailwindcss'
 
 export default <Config>{
   content: [
-    './components/**/*.{js,vue,ts}',
-    './layouts/**/*.vue',
-    './pages/**/*.vue',
-    './plugins/**/*.{js,ts}',
-    './app.vue',
+    './src/components/**/*.{js,vue,ts}',
+    './src/layouts/**/*.vue',
+    './src/pages/**/*.vue',
+    './src/plugins/**/*.{js,ts}',
+    './src/app.vue',
     './nuxt.config.ts',
   ],
   theme: {
@@ -18,25 +18,16 @@ export default <Config>{
           200: '#bfdbfe',
           300: '#93c5fd',
           400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
+          500: '#2563eb',
+          600: '#1d4ed8', // Primary dark
           700: '#1d4ed8',
           800: '#1e40af',
           900: '#1e3a8a',
           950: '#172554',
         },
-        secondary: {
-          50: '#fefce8',
-          100: '#fef9c3',
-          200: '#fef08a',
-          300: '#fde047',
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
-          950: '#451a03',
+        accent: {
+          cyan: '#06b6d4',
+          warm: '#c89b3c',
         },
         danger: {
           50: '#fef2f2',
@@ -64,7 +55,22 @@ export default <Config>{
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['Manrope', 'Segoe UI', 'sans-serif'],
+        heading: ['Space Grotesk', 'Manrope', 'sans-serif'],
+        sans: ['Manrope', 'Segoe UI', 'sans-serif'],
+      },
+      boxShadow: {
+        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        'card': '0 0 0 1px rgba(31, 95, 191, 0.08), 0 4px 12px rgba(15, 23, 42, 0.06)',
+        'surface': '0 18px 40px rgba(15, 23, 42, 0.08)',
+        'surface-soft': '0 10px 24px rgba(15, 23, 42, 0.06)',
+        'hover': '0 10px 40px -10px rgba(15, 23, 42, 0.1), 0 2px 10px -2px rgba(0, 0, 0, 0.04)',
+      },
+      borderRadius: {
+        'theme': '24px',
+        'theme-lg': '28px',
+        'card': '22px',
+        'table': '20px',
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-out',
@@ -85,11 +91,6 @@ export default <Config>{
           '0%': { transform: 'translateY(-20px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
-      },
-      boxShadow: {
-        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-        'card': '0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.05)',
-        'hover': '0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 2px 10px -2px rgba(0, 0, 0, 0.04)',
       },
     },
   },

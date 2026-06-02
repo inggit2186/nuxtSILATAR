@@ -1,10 +1,10 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen">
     <!-- Header -->
     <SiteHeader />
 
     <!-- Main Content -->
-    <main class="pt-16">
+    <main class="pt-16 lg:pt-20">
       <slot />
     </main>
 
@@ -12,10 +12,10 @@
     <SiteFooter />
 
     <!-- Mobile Bottom Navigation -->
-    <MobileNav class="fixed bottom-0 left-0 right-0 z-40 md:hidden" />
+    <MobileNav class="fixed bottom-0 left-0 right-0 z-40 lg:hidden" />
 
-    <!-- PWA Install Prompt -->
-    <PwaInstallPrompt />
+    <!-- Toast Container -->
+    <ToastContainer />
   </div>
 </template>
 
